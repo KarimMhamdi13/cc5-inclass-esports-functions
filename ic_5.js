@@ -61,3 +61,32 @@ function findProductById(id) {
 }
 
 // Task 4
+function lineItemTotal(cartitem) {
+    const product = findProductById(cartitem.productId);
+    if (!product || cartitem.qty <= 0) return 0;
+    const unit = priceAfterCategoryDiscount(product);
+    return unit * cartitem.qty;
+}
+
+// Task 5
+function orderSubtotal(cart) {
+  return cart.reduce((sum, item) => sum + lineItemTotal(item), 0);
+}
+
+// Task 6
+function customerAdjustmentRate(customerType) {
+  switch (customerType) {
+    case "student": return 0.03;
+    case "member": return 0.05;
+    case "vip": return 0.10;
+    default: return 0;
+  }
+}
+
+// Task 7
+function orderTotal(cart, customerType) {
+    const sub = orderSubtotal(cart);
+    const rate = customerAdjustmentRate(customerType);
+    return sub * (1 - adj);
+}
+
