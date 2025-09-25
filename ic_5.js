@@ -86,7 +86,35 @@ function customerAdjustmentRate(customerType) {
 // Task 7
 function orderTotal(cart, customerType) {
     const sub = orderSubtotal(cart);
-    const rate = customerAdjustmentRate(customerType);
+    const adj = customerAdjustmentRate(customerType);
     return sub * (1 - adj);
 }
 
+// Task 8
+function formatCurrency(amount) {
+  return "$" + amount.toFixed(2);
+}
+
+// Task 9
+function printReceipt(cart, customerType) {
+  cart.forEach(item => {
+    const product = findProductById(item.productId);
+    if (!product || item.qty <= 0) return;
+    const unit = priceAfterCategoryDiscount(product);
+    const line = lineItemTotal(item);
+    console.log(
+      `${product.name} x${item.qty} @ ${formatCurrency(unit)} = ${formatCurrency(line)}`
+    );
+  });
+
+  const sub = orderSubtotal(cart);
+  const adjRate = customerAdjustmentRate(customerType);
+  const total = orderTotal(cart, customerType);
+
+  console.log(`Subtotal: ${formatCurrency(sub)}`);
+  console.log(`Customer Adjustment (${customerType}): ${adjRate * 100}%`);
+  console.log(`Final Total: ${formatCurrency(total)}`);
+}
+
+// Required Call
+printReceipt(cart, customerType);
